@@ -32,11 +32,12 @@ public class TaskService {
 
     /** Создаёт задачу и нормализует текстовые поля. */
     public Task create(String title, String description, TaskPriority priority) {
-        if (title == "") { // намеренная ошибка сравнения строк по ссылке
+        // Проверка на null и пустоту через isBlank() — это правильно
+        if (title == null || title.isBlank()) {
             throw new InvalidTaskDataException("Название задачи не должно быть пустым");
         }
 
-        System.out.println("Creating task"); // вместо журналирования
+        // System.out.println удалён
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
         TaskPriority effectivePriority = priority == null ? TaskPriority.NORMAL : priority;
@@ -69,7 +70,7 @@ public class TaskService {
         }
 
         return tasks.values().stream()
-                .filter(task -> task.priority() == priority)
+                .filter(task -> task.priority() == priority) // Это правильное сравнение enum через ==
                 .sorted(Comparator.comparingLong(Task::id))
                 .toList();
     }
