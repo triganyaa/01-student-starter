@@ -37,6 +37,8 @@ public class TaskService {
             throw new InvalidTaskDataException("Название задачи не должно быть пустым");
         }
 
+        System.out.println("Creating task"); // <-- ВЕРНУЛИ ДЕФЕКТ
+        
         // System.out.println удалён
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
